@@ -2804,25 +2804,7 @@
       container.querySelectorAll('[data-expf]').forEach(btn => btn.addEventListener('click', () => {
         const v = btn.getAttribute('data-expf');
         ui.expiryFilter = ui.expiryFilter === v ? 'all' : v;
-        // Intro Credit Splash Controller
-    const introSplashEl = document.getElementById('introSplash');
-    let introTimer = null;
-    function dismissIntroSplash() {
-      if (!introSplashEl || introSplashEl.classList.contains('hide')) return;
-      clearTimeout(introTimer);
-      introSplashEl.classList.add('hide');
-      setTimeout(() => { introSplashEl.style.display = 'none'; }, 680);
-    }
-    if (introSplashEl) {
-      introTimer = setTimeout(dismissIntroSplash, 3000);
-      document.getElementById('btnSkipIntro').addEventListener('click', (e) => {
-        e.stopPropagation();
-        dismissIntroSplash();
-      });
-      introSplashEl.addEventListener('click', dismissIntroSplash);
-    }
-
-    renderApp();
+        renderApp();
       }));
       const resetBtn = container.querySelector('#btnResetExpFilter');
       if (resetBtn) resetBtn.addEventListener('click', () => { ui.expiryFilter = 'all'; renderApp(); });
@@ -3561,6 +3543,27 @@
     document.getElementById('btnHeaderNotify').addEventListener('click', () => { ui.activeTab = 'profile'; ui.profileSubTab = 'notifications'; renderApp(); });
     document.getElementById('btnCloseModal').addEventListener('click', closeModal);
     document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target.id === 'modalBackdrop') closeModal(); });
+
+    // Intro Credit Splash Controller (runs immediately on page load)
+    const introSplashEl = document.getElementById('introSplash');
+    let introTimer = null;
+    function dismissIntroSplash() {
+      if (!introSplashEl || introSplashEl.classList.contains('hide')) return;
+      clearTimeout(introTimer);
+      introSplashEl.classList.add('hide');
+      setTimeout(() => { introSplashEl.style.display = 'none'; }, 680);
+    }
+    if (introSplashEl) {
+      introTimer = setTimeout(dismissIntroSplash, 2800);
+      const skipBtn = document.getElementById('btnSkipIntro');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dismissIntroSplash();
+        });
+      }
+      introSplashEl.addEventListener('click', dismissIntroSplash);
+    }
 
     renderApp();
     renderOnboarding();
